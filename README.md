@@ -60,7 +60,7 @@ Si algo falla al procesar un mensaje, el bot responde en el mismo chat con el de
 ```
 ⚠️ Ocurrió un error al procesar tu mensaje.
 
-📍 Etapa: OpenAI (modelo gpt-6.1-terra)
+📍 Etapa: OpenAI (modelo gpt-6-luna)
 🧩 Tipo: AuthenticationError (HTTP 401) [invalid_api_key]
 📝 Detalle: Incorrect API key provided: ***.
 ```
@@ -78,8 +78,8 @@ Si algo falla al procesar un mensaje, el bot responde en el mismo chat con el de
 | `BOT_TOKEN` | Token del bot de Telegram. |
 | `MONGO_URI` | Cadena de conexión a MongoDB. |
 | `OPENAI_API_KEY` | API key de OpenAI. |
-| `OPENAI_MODEL` | Modelo de OpenAI a usar (default: `gpt-6.1-terra`, reemplazo oficial de `gpt-5-mini`, que OpenAI dio de baja el 11/12/2026). |
-| `OPENAI_FALLBACK_MODELS` | (Opcional) modelos alternativos separados por coma. Si un modelo ya no existe (404 `model_not_found`), el bot prueba el siguiente; al final siempre prueba `gpt-6.1-terra` y `gpt-6-luna`. |
+| `OPENAI_MODEL` | Modelo de OpenAI a usar (default: `gpt-6-luna`, el modelo de texto vigente más barato: USD 0.10 / 0.50 por 1M tokens de entrada / salida). `gpt-5-mini` fue dado de baja el 11/12/2026. |
+| `OPENAI_FALLBACK_MODELS` | (Opcional) modelos alternativos separados por coma. Si un modelo ya no existe (404 `model_not_found`), el bot prueba el siguiente; al final siempre prueba `gpt-6-luna` y `gpt-6.1-terra`. |
 | `GOOGLE_SHEET_URL` | (Opcional) enlace a una hoja de cálculo mostrado en los reportes. |
 | `EXPORT_PASS` | Clave requerida para usar el endpoint `/exportar` (default: `0000`). |
 

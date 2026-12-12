@@ -33,8 +33,10 @@ MONGO_URI = os.getenv("MONGO_URI")
 GOOGLE_SHEET_URL = os.getenv("GOOGLE_SHEET_URL")
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-# gpt-5-mini fue dado de baja el 11/12/2026; OpenAI indica gpt-6.1-terra como reemplazo.
-MODELOS_POR_DEFECTO = ["gpt-6.1-terra", "gpt-6-luna"]
+# gpt-5-mini fue dado de baja el 11/12/2026. gpt-6-luna es el modelo de texto vigente más barato
+# (USD 0.10 / 0.50 por 1M tokens de entrada / salida) y basta para extraer tipo, monto y categoría.
+# gpt-6.1-terra (reemplazo oficial de gpt-5-mini, 10 veces más caro) queda como respaldo.
+MODELOS_POR_DEFECTO = ["gpt-6-luna", "gpt-6.1-terra"]
 OPENAI_MODEL = os.getenv("OPENAI_MODEL") or MODELOS_POR_DEFECTO[0]
 OPENAI_FALLBACK_MODELS = [
     m.strip() for m in os.getenv("OPENAI_FALLBACK_MODELS", "").split(",") if m.strip()
