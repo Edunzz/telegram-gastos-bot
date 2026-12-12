@@ -53,6 +53,24 @@ Se pueden agregar más desde el bot (ver comandos abajo); las nuevas quedan pers
 - **`movimientos`**: cada gasto/ingreso registrado (`chat_id`, `tipo`, `monto`, `categoria`, `mensaje_original`, `fecha`).
 - **`categorias`**: categorías creadas por los usuarios (además de las categorías base definidas en el código).
 
+## 🚨 Errores
+
+Si algo falla al procesar un mensaje, el bot responde en el mismo chat con el detalle del error en lugar de un aviso genérico:
+
+```
+⚠️ Ocurrió un error al procesar tu mensaje.
+
+📍 Etapa: OpenAI (modelo gpt-6.1-terra)
+🧩 Tipo: AuthenticationError (HTTP 401) [invalid_api_key]
+📝 Detalle: Incorrect API key provided: ***.
+```
+
+- **Etapa** indica dónde falló: OpenAI, MongoDB (guardar, reportes, categorías) u otra.
+- Los secretos (token del bot, API key de OpenAI, credenciales de MongoDB) se ocultan con `***`.
+- Si OpenAI entiende el mensaje pero faltan datos (monto, categoría inexistente), el bot explica qué interpretó y qué falta.
+- El webhook siempre responde 200 a Telegram para que no reintente el mismo mensaje en bucle; el error completo queda en los logs.
+- `GET /` muestra el modelo en uso (`model`) y la lista de modelos configurados.
+
 ## ⚙️ Variables de entorno
 
 | Variable | Descripción |
@@ -60,7 +78,8 @@ Se pueden agregar más desde el bot (ver comandos abajo); las nuevas quedan pers
 | `BOT_TOKEN` | Token del bot de Telegram. |
 | `MONGO_URI` | Cadena de conexión a MongoDB. |
 | `OPENAI_API_KEY` | API key de OpenAI. |
-| `OPENAI_MODEL` | Modelo de OpenAI a usar (default: `gpt-5-mini`). |
+| `OPENAI_MODEL` | Modelo de OpenAI a usar (default: `gpt-6.1-terra`, reemplazo oficial de `gpt-5-mini`, que OpenAI dio de baja el 11/12/2026). |
+| `OPENAI_FALLBACK_MODELS` | (Opcional) modelos alternativos separados por coma. Si un modelo ya no existe (404 `model_not_found`), el bot prueba el siguiente; al final siempre prueba `gpt-6.1-terra` y `gpt-6-luna`. |
 | `GOOGLE_SHEET_URL` | (Opcional) enlace a una hoja de cálculo mostrado en los reportes. |
 | `EXPORT_PASS` | Clave requerida para usar el endpoint `/exportar` (default: `0000`). |
 
@@ -83,4 +102,6 @@ Configura el webhook de Telegram para que apunte a tu URL pública + `/{BOT_TOKE
 
 ## ☁️ Despliegue
 
-El proyecto está preparado para desplegarse en **Deta Space** mediante el `Spacefile` incluido.
+El bot corre en **Render**. Si cambias de modelo, basta con actualizar `OPENAI_MODEL` en las variables de entorno del servicio.
+
+El `Spacefile` se conserva de la configuración anterior para Deta Space.
