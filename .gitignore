@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .env
 .venv/
+
+# Apps Script: datos de la cuenta y del despliegue (no se suben)
+apps-script/.clasp.json
+apps-script/deployment.json
+apps-script/Despliegue.gs
