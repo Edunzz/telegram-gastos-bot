@@ -109,6 +109,8 @@ function crearEntorno() {
       MimeType: { JSON: 'JSON' },
       createTextOutput: (s) => ({ contenido: s, mime: null, setMimeType(m) { this.mime = m; return this; } }),
     },
+    // El webhook debe responder con HtmlService: ContentService provoca un 302 que Telegram reintenta.
+    HtmlService: { createHtmlOutput: (s) => ({ contenido: s, html: true }) },
     SpreadsheetApp: {
       create: (n) => { const l = new Libro(n); libros[l.id] = l; return l; },
       openById: (id) => { if (!libros[id]) throw new Error('no existe ' + id); return libros[id]; },
@@ -211,6 +213,7 @@ const pruebas = {
     E.control.openai = () => openaiJson({ tipo: 'gasto', monto: 25.5, categoria: 'transporte' });
     const r = mensaje(E, 'gasté 25.50 en taxi');
     assert.equal(r.contenido, 'ok');
+    assert.equal(r.html, true, 'respuesta con HtmlService (200), no ContentService (302)');
     const env = ultimoEnvio(E);
     assert.equal(env.chat_id, 111);
     assert.equal(env.parse_mode, 'Markdown');
@@ -232,6 +235,7 @@ const pruebas = {
     assert.equal(movimientos(E).length, 2);
     const r = E.ctx.doPost({ parameter: { s: 'mala' }, postData: { contents: JSON.stringify({ update_id: 1, message: { chat: { id: 1 }, text: 'hola' } }) } });
     assert.equal(r.contenido, 'ok');
+    assert.equal(r.html, true, 'respuesta con HtmlService (200), no ContentService (302)');
     assert.equal(E.llamadas.openai.length, 1);
   },
 

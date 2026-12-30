@@ -21,8 +21,13 @@ function doPost(e) {
   return respuestaOk_();
 }
 
+/**
+ * Respuesta para Telegram. ContentService contesta con un 302 a googleusercontent.com, Telegram
+ * lo toma como fallo y reintenta el mismo update sin entregar los siguientes. HtmlService
+ * responde 200 directamente.
+ */
 function respuestaOk_() {
-  return ContentService.createTextOutput('ok');
+  return HtmlService.createHtmlOutput('ok');
 }
 
 /** Marca el update como procesado. Devuelve true si ya se había procesado antes. */
