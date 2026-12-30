@@ -105,3 +105,10 @@ Configura el webhook de Telegram para que apunte a tu URL pública + `/{BOT_TOKE
 El bot corre en **Render**. Si cambias de modelo, basta con actualizar `OPENAI_MODEL` en las variables de entorno del servicio.
 
 El `Spacefile` se conserva de la configuración anterior para Deta Space.
+
+### Google Apps Script (rama `apps-script`)
+
+La carpeta [`apps-script/`](apps-script/README.md) tiene el mismo bot adaptado a Google Apps Script,
+con Google Sheets en lugar de MongoDB. Responde sin la espera de arranque del plan gratuito de Render y
+mantiene el formato de `/exportar`. Cómo subirlo, cargar los secretos y migrar los datos:
+[apps-script/README.md](apps-script/README.md).
