@@ -82,6 +82,7 @@ el driver y MongoDB apagó su Data API (HTTP) el 30/09/2025.
 - Solo se copian las categorías personalizadas que tienen movimientos. Si alguna no tenía ninguno,
   créala de nuevo con `/nueva_categoria`.
 - Las fechas del reporte por categoría se muestran en hora de Lima (antes salían en UTC).
-- Telegram recibe un 302 de Apps Script y puede reintentar un update: el bot lo ignora si ya lo
-  procesó (`update_id` en caché por 6 horas).
+- El webhook responde con `HtmlService` (HTTP 200). Con `ContentService` Apps Script contesta un 302,
+  Telegram lo toma como fallo y reintenta el mismo update sin entregar los siguientes. Si aun así
+  llega un update repetido, el bot lo ignora (`update_id` en caché por 6 horas).
 - `EXPORT_PASS` es obligatoria: sin ella `/exportar` responde `No autorizado` (antes usaba "0000").
