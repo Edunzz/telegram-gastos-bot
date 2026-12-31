@@ -1,8 +1,8 @@
 # telegram-gastos-bot en Google Apps Script
 
-Versión del bot que corre en Google Apps Script en lugar de Render. Hace lo mismo que `main.py`
-(registrar gastos e ingresos, reportes, categorías, eliminar y `/exportar`) y responde rápido porque
-no tiene que despertar un servidor.
+Versión del bot **en producción**. Hace lo mismo que `main.py` (registrar gastos e ingresos,
+reportes, categorías, eliminar y `/exportar`) y responde rápido porque no tiene que despertar un
+servidor. `main.py` en Render queda como respaldo (ver el [README principal](../README.md)).
 
 | Antes (Render) | Ahora (Apps Script) |
 |---|---|
@@ -49,6 +49,7 @@ el driver y MongoDB apagó su Data API (HTTP) el 30/09/2025.
    | `OPENAI_API_KEY` | API key de OpenAI |
    | `EXPORT_PASS` | la misma clave de `/exportar` que usa Render |
    | `OPENAI_MODEL` | opcional, por defecto `gpt-6-luna` |
+   | `OPENAI_FALLBACK_MODELS` | opcional, modelos de respaldo separados por coma |
    | `GOOGLE_SHEET_URL` | opcional, enlace al reporte que aparece en los mensajes |
 
    `MONGO_URI` ya no se usa. Si pegas el valor con comillas, el bot las quita.
@@ -70,7 +71,15 @@ el driver y MongoDB apagó su Data API (HTTP) el 30/09/2025.
 ## Operación
 
 - **Actualizar el código:** `node apps-script/deploy.mjs --user bot` (misma URL, versión nueva).
+- **Saber quién responde:** ejecuta `estado()`. Muestra a dónde apunta el webhook ("este proyecto"
+  o no), los updates pendientes, el último error de Telegram, cuántos movimientos hay y el modelo
+  de OpenAI. Cada mensaje procesado aparece en **Ejecuciones** como `doPost`; si un mensaje no
+  aparece ahí, no llegó a este proyecto.
+- **Dónde están los datos:** en la hoja de cálculo `telegram-gastos-bot - datos` de la cuenta que
+  despliega (su ID está en la propiedad `SPREADSHEET_ID`). Cada gasto o ingreso es una fila nueva
+  al final de `movimientos`.
 - **Volver a Render:** ejecuta `volverARender()`. El webhook vuelve a `POST /<BOT_TOKEN>` de Render.
+  Lo registrado en Google Sheets desde la migración no está en MongoDB.
 - **Reportes en Sheets:** el JSON de `?accion=exportar` es igual al de Render (mismas claves, mismo
   orden y fechas `yyyy-MM-dd HH:mm:ss` en UTC). En un script que lo consuma solo cambia la URL.
 - **Pruebas:** `node apps-script/test/bot.test.mjs`.
